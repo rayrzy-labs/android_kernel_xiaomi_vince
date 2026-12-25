@@ -1056,6 +1056,11 @@ static struct dep_stack {
 	struct expr *expr;
 } *check_top;
 
+#if defined(__GNUC__) && (__GNUC__ >= 12)
+/* False positive: the entry is removed by dep_stack_remove() before return */
+#pragma GCC diagnostic ignored "-Wdangling-pointer"
+#endif
+
 static void dep_stack_insert(struct dep_stack *stack, struct symbol *sym)
 {
 	memset(stack, 0, sizeof(*stack));
