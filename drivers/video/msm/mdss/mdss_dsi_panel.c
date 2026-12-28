@@ -2874,11 +2874,7 @@ static int mdss_panel_parse_dt(struct device_node *np,
 			pinfo->panel_orientation = MDP_FLIP_UD;
 	}
 
-#ifdef CONFIG_PROJECT_DAISY
-	rc = of_property_read_u32(np, "qcom,mdss-brightness-max-level-global", &tmp);
-#else
 	rc = of_property_read_u32(np, "qcom,mdss-brightness-max-level", &tmp);
-#endif
 	pinfo->brightness_max = (!rc ? tmp : MDSS_MAX_BL_BRIGHTNESS);
 	rc = of_property_read_u32(np, "qcom,mdss-dsi-bl-min-level", &tmp);
 	pinfo->bl_min = (!rc ? tmp : 0);
